@@ -1,0 +1,437 @@
+/* ── Shared inputs / buttons ─────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color 0.15s;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--primary-light);
+}
+
+.select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.optional {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.btnPrimary {
+  padding: 10px 22px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+}
+.btnPrimary:hover:not(:disabled) { background: var(--primary-light); }
+.btnPrimary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btnAccent {
+  padding: 10px 22px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+}
+.btnAccent:hover:not(:disabled) { background: var(--accent-dark); }
+.btnAccent:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.errorMsg {
+  font-size: 0.85rem;
+  color: #c62828;
+  margin-top: 6px;
+}
+
+/* ── Splash / loading ────────────────────────────────────────────── */
+.splash {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ── Login ───────────────────────────────────────────────────────── */
+.loginWrap {
+  min-height: 100vh;
+  background: var(--surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.loginCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.loginTitle {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.loginSub {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  margin-bottom: 28px;
+}
+
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Dashboard shell ─────────────────────────────────────────────── */
+.wrap {
+  min-height: 100vh;
+  background: #f0f2f5;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: var(--primary);
+  padding: 0 24px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.headerTitle {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerEmail {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.signOutBtn {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  border-radius: var(--radius-sm);
+  padding: 5px 14px;
+  cursor: pointer;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+.signOutBtn:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+.main {
+  flex: 1;
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.count {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* ── Tabs ────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--border);
+}
+
+.tab {
+  padding: 8px 18px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-light);
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: -2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab:hover { color: var(--primary); }
+
+.tabActive {
+  color: var(--primary);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Form bodies ─────────────────────────────────────────────────── */
+.formBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mlsRow {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.colSpan2 { grid-column: span 2; }
+
+/* ── MLS preview ─────────────────────────────────────────────────── */
+.preview {
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #fffdf8;
+}
+
+.previewInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.previewAddr {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.previewCity {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.previewPrice {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--primary);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.previewStats {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.previewFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ── Table ───────────────────────────────────────────────────────── */
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  padding: 0 12px 10px;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--border);
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tr:last-child td { border-bottom: none; }
+.table tbody tr:hover td { background: #fafafa; }
+
+.rowDimmed td { opacity: 0.45; }
+
+.tdAddr {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.tdCity {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.tdPrice {
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.tdMuted {
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.statusSelect {
+  color: var(--sc, #666);
+  border: 1.5px solid var(--sc, #ccc);
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  background: white;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.orderBtns {
+  display: flex;
+  gap: 2px;
+}
+
+.orderBtn {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: white;
+  cursor: pointer;
+  color: var(--text-light);
+  transition: background 0.12s;
+}
+.orderBtn:hover:not(:disabled) { background: var(--surface-alt); color: var(--text); }
+.orderBtn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.deleteBtn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  border: 1px solid #f5c6c6;
+  border-radius: var(--radius-sm);
+  background: #fff5f5;
+  color: #c62828;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.deleteBtn:hover { background: #fde8e8; }
+
+.empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 20px 0;
+}
+
+@media (max-width: 600px) {
+  .formGrid { grid-template-columns: 1fr; }
+  .colSpan2 { grid-column: span 1; }
+  .previewFields { grid-template-columns: 1fr; }
+  .mlsRow { flex-direction: column; }
+  .card { padding: 20px 16px; }
+  .main { padding: 20px 12px 40px; }
+}

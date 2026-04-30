@@ -1,0 +1,134 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  z-index: 100;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.navbar.scrolled {
+  background: var(--surface);
+  box-shadow: 0 1px 12px rgba(26, 58, 92, 0.12);
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: white;
+  transition: color 0.2s;
+}
+
+.scrolled .brand {
+  color: var(--primary);
+}
+
+.brandIcon {
+  color: var(--accent);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+
+.links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.15s;
+}
+
+.links a:hover {
+  color: white;
+}
+
+.scrolled .links a {
+  color: var(--text-light);
+}
+
+.scrolled .links a:hover {
+  color: var(--primary);
+}
+
+.phoneLink {
+  padding: 8px 18px;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: var(--radius-sm);
+}
+
+.scrolled .phoneLink {
+  border-color: var(--accent);
+  color: var(--accent) !important;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.scrolled .hamburger span {
+  background: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+
+  .links {
+    display: none;
+    position: absolute;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    box-shadow: var(--shadow);
+  }
+
+  .links.open { display: flex; }
+
+  .links a {
+    display: block;
+    padding: 12px 24px;
+    color: var(--text) !important;
+  }
+
+  .phoneLink {
+    border: none !important;
+    border-top: 1px solid var(--border) !important;
+    color: var(--accent) !important;
+  }
+}
